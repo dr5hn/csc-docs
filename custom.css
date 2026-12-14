@@ -1,15 +1,19 @@
 /* Founder cross-promo banner.
 
+   Mintlify pins its banner above the navbar, which took a strip off the top of
+   every page. It now sits at the bottom instead: a card under the sidebar on
+   desktop, a slim bar on tablets and phones (see "Placement" below).
+
    Mintlify forces banner text to white with a Tailwind utility scoped inside
    its own CSS cascade layer (`[&_*]:text-white/95!`). Unlayered `color`
    overrides can never beat that, but it doesn't touch `-webkit-text-fill-color`,
    which paints over `color`. So text colors below are set with that property.
    Background and layout aren't forced, so plain rules work for those. */
 #banner {
+  position: fixed;
+  top: auto;
   background: #eef4fb;
-  border-bottom: 1px solid #dbe5f1;
-  padding-top: 6px;
-  padding-bottom: 6px;
+  border: 0 solid #dbe5f1;
 }
 
 #banner > div {
@@ -111,13 +115,14 @@
   background: rgba(15, 23, 42, 0.08);
 }
 
-/* The X paths carry stroke="currentColor", and color is forced white above. */
-#banner button svg path {
-  stroke: #334155;
+/* The X icon is drawn via <use>, so selectors can't reach its paths, and Mintlify
+   forces its color white. Darken the whole icon instead. */
+#banner button svg {
+  filter: brightness(0) opacity(0.7);
 }
 
-/* Tablet, wider (901px to 1024px): same look as desktop, slightly tighter */
-@media (min-width: 901px) and (max-width: 1024px) {
+/* Tablet, wider (901px to 1023px): slightly tighter */
+@media (min-width: 901px) and (max-width: 1023px) {
   #banner p {
     gap: 8px;
     padding: 0 40px; /* keeps pills clear of the X button */
@@ -215,7 +220,7 @@
 /* Dark mode */
 .dark #banner {
   background: #0f1b33;
-  border-bottom-color: #1e2d4a;
+  border-color: #1e2d4a;
 }
 
 .dark #banner a {
@@ -245,6 +250,137 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
-.dark #banner button svg path {
-  stroke: #cbd5e1;
+.dark #banner button svg {
+  filter: none;
+}
+
+/* Placement
+
+   Give back the height Mintlify reserves at the top for the banner. These also
+   undo its hard-coded "banner visible" offsets. */
+html {
+  --banner-height: 0px !important;
+}
+
+html[data-banner-state='visible'] #content-side-layout {
+  top: 9.5rem;
+  height: calc(100vh - 9.5rem);
+}
+
+/* Tablets and phones: slim bar along the bottom */
+@media (max-width: 1023px) {
+  html[data-banner-state='visible'] {
+    --scroll-mt: 160px !important;
+  }
+
+  #banner {
+    bottom: 0;
+    left: 0;
+    height: 44px;
+    min-height: 0;
+    border-top-width: 1px;
+  }
+
+  #banner > div {
+    margin: 0;
+  }
+
+  /* Keep the "Ask a question" box and the page end clear of the bar */
+  html[data-banner-state='visible'] div:has(> .chat-assistant-floating-input) {
+    bottom: 44px;
+  }
+
+  html[data-banner-state='visible'] body {
+    padding-bottom: 44px;
+  }
+}
+
+/* Desktop: card at the bottom of the left sidebar */
+@media (min-width: 1024px) {
+  html[data-banner-state='visible'] {
+    --scroll-mt: 152px !important;
+  }
+
+  #banner {
+    bottom: 16px;
+    /* lines up with the sidebar once the layout stops growing (92rem) */
+    left: max(16px, calc((100vw - 92rem) / 2 + 16px));
+    width: 272px;
+    padding: 8px;
+    border-width: 1px;
+    border-radius: 16px;
+  }
+
+  #banner > div {
+    width: 100%;
+    margin: 0;
+  }
+
+  #banner p {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  /* Name on one line, description under it, icon and arrow at the sides */
+  #banner a {
+    display: block;
+    position: relative;
+    padding: 6px 24px 6px 40px;
+    border-radius: 10px;
+    text-align: left;
+    white-space: normal;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  #banner a [data-streamdown="strong"] {
+    display: block;
+    font-size: 13px;
+  }
+
+  #banner a::before {
+    position: absolute;
+    left: 8px;
+    top: 10px;
+  }
+
+  #banner a::after {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+  }
+
+  /* Dismiss button sits on the card's corner, clear of the links */
+  #banner button {
+    top: -8px;
+    right: -8px;
+    translate: none;
+    width: 20px;
+    height: 20px;
+    background: #ffffff;
+    border: 1px solid #dbe5f1;
+    border-radius: 999px;
+    opacity: 1;
+  }
+
+  #banner button:hover {
+    background: #eef4fb;
+  }
+
+  .dark #banner button,
+  .dark #banner button:hover {
+    background: #16233f;
+    border-color: #28395c;
+  }
+
+  /* Sidebar links scroll above the card, and the footer clears it */
+  html[data-banner-state='visible'] #sidebar-content {
+    bottom: 148px;
+    height: auto;
+  }
+
+  html[data-banner-state='visible'] body {
+    padding-bottom: 148px;
+  }
 }
