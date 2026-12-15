@@ -1,0 +1,39 @@
+/* Founder links in the footer: brand logo before the label, arrow after it. */
+#footer a[href*="makemysitelive.com"],
+#footer a[href*="remotegig.in"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* Mintlify sizes the column to its heading and clips the link; let the arrow show. */
+  overflow: visible;
+}
+
+#footer a[href*="makemysitelive.com"]::before,
+#footer a[href*="remotegig.in"]::before {
+  content: '';
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: no-repeat center / cover;
+  border-radius: 6px;
+}
+
+#footer a[href*="makemysitelive.com"]::before {
+  background-image: url('/images/makemysitelive-icon.png');
+}
+
+#footer a[href*="remotegig.in"]::before {
+  background-image: url('/images/remotegigs-icon.png');
+  border-radius: 50%;
+}
+
+#footer a[href*="makemysitelive.com"]::after,
+#footer a[href*="remotegig.in"]::after {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") no-repeat center / contain;
+}
