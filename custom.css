@@ -1,6 +1,8 @@
 /* Founder links in the footer: brand logo before the label, arrow after it. */
 #footer a[href*="makemysitelive.com"],
-#footer a[href*="remotegig.in"] {
+#footer a[href*="remotegig.in"],
+#footer a[href*="ilovejson.com"],
+#footer a[href*="skywork.in"] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -9,7 +11,9 @@
 }
 
 #footer a[href*="makemysitelive.com"]::before,
-#footer a[href*="remotegig.in"]::before {
+#footer a[href*="remotegig.in"]::before,
+#footer a[href*="ilovejson.com"]::before,
+#footer a[href*="skywork.in"]::before {
   content: '';
   flex: none;
   width: 20px;
@@ -27,8 +31,21 @@
   border-radius: 50%;
 }
 
+/* These two logos are dark line art, so they need a white tile to show in dark mode. */
+#footer a[href*="ilovejson.com"]::before {
+  background-color: #fff;
+  background-image: url('/images/ilovejson-icon.png');
+}
+
+#footer a[href*="skywork.in"]::before {
+  background-color: #fff;
+  background-image: url('/images/skywork-icon.png');
+}
+
 #footer a[href*="makemysitelive.com"]::after,
-#footer a[href*="remotegig.in"]::after {
+#footer a[href*="remotegig.in"]::after,
+#footer a[href*="ilovejson.com"]::after,
+#footer a[href*="skywork.in"]::after {
   content: '';
   flex: none;
   width: 12px;
