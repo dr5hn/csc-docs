@@ -405,6 +405,27 @@
             "href": "https://countrystatecity.org/"
           }
         ]
+      },
+      {
+        "header": "More from the founder",
+        "items": [
+          {
+            "label": "MakeMySiteLive",
+            "href": "https://makemysitelive.com/?utm_source=csc-docs&utm_medium=footer&utm_campaign=cross-promo&utm_content=makemysitelive"
+          },
+          {
+            "label": "RemoteGigs",
+            "href": "https://remotegig.in/?utm_source=csc-docs&utm_medium=footer&utm_campaign=cross-promo&utm_content=remotegig"
+          },
+          {
+            "label": "ILoveJSON",
+            "href": "https://www.ilovejson.com/?utm_source=csc-docs&utm_medium=footer&utm_campaign=cross-promo&utm_content=ilovejson"
+          },
+          {
+            "label": "SkyWork",
+            "href": "https://www.skywork.in/?utm_source=csc-docs&utm_medium=footer&utm_campaign=cross-promo&utm_content=skywork"
+          }
+        ]
       }
     ]
   },
@@ -446,10 +467,6 @@
   "customCss": [
     "/custom.css"
   ],
-  "banner": {
-    "content": "[**MakeMySiteLive** Publish your website in under 2 minutes *New*](https://makemysitelive.com/?utm_source=csc-docs&utm_medium=banner&utm_campaign=cross-promo&utm_content=makemysitelive) [**RemoteGigs** Find remote jobs and gigs](https://remotegig.in/?utm_source=csc-docs&utm_medium=banner&utm_campaign=cross-promo&utm_content=remotegig)",
-    "dismissible": true
-  },
   "description": "Documentation for the Country State City ecosystem: a REST API, downloadable database and tools covering 250 countries, 5,000+ states and 150,000+ cities with ISO codes, coordinates, timezones and currencies.",
   "redirects": [
     {
